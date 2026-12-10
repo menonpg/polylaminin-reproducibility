@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polylaminin Pilot Study — An Independent Reproducibility Dashboard</title>
+<meta name="description" content="Digitized per-patient data, sourced natural-history comparators, and a transparent Bayesian statistical analysis of the polylaminin acute spinal cord injury pilot study.">
+<style>
+  :root{--bg:#0b0d10;--panel:#14171c;--line:#262b33;--txt:#e8ecf1;--muted:#8a93a3;--accent:#5ad1a8;--accent2:#6fa8ff;--warn:#f0b429;--danger:#e05a5a;}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;padding:0 0 70px}
+  .wrap{max-width:1040px;margin:0 auto;padding:36px 20px}
+  h1{font-size:1.6rem;margin-bottom:.15em;line-height:1.3}
+  .sub{color:var(--muted);font-size:.95rem;margin-bottom:1.6em;line-height:1.7}
+  .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.4em}
+  .badge{background:#1c2129;border:1px solid var(--line);color:var(--muted);font-size:.74rem;padding:4px 10px;border-radius:20px}
+  .badge.hot{color:var(--accent);border-color:#1f4a3a}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:22px}
+  .panel h2{font-size:1.05rem;color:var(--accent2);margin:0 0 14px}
+  .panel h3{font-size:.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 8px}
+  table{width:100%;border-collapse:collapse;font-size:.82rem;margin:8px 0 4px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel)}
+  .scrollx{overflow-x:auto}
+  .ais-A{color:var(--danger);font-weight:700}
+  .ais-B{color:var(--warn);font-weight:700}
+  .ais-C{color:var(--accent2);font-weight:700}
+  .ais-D{color:var(--accent);font-weight:700}
+  .ais-nd{color:var(--muted)}
+  .converted{background:rgba(90,209,168,.07)}
+  .died{opacity:.6}
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:10px 0}
+  .stat{background:#1a1e25;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+  .stat .n{font-size:1.6rem;font-weight:700;color:var(--accent)}
+  .stat .l{font-size:.78rem;color:var(--muted);margin-top:2px}
+  .barviz{display:flex;align-items:center;gap:10px;margin:6px 0}
+  .barviz .lbl{width:230px;font-size:.78rem;color:var(--muted);flex-shrink:0}
+  .barviz .track{flex:1;background:#1c2129;border-radius:5px;height:18px;position:relative;overflow:visible}
+  .barviz .fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#3d7a63,var(--accent))}
+  .barviz .fill.trial{background:linear-gradient(90deg,#2c5a8f,var(--accent2))}
+  .barviz .pct{font-size:.78rem;color:var(--txt);margin-left:8px;width:50px}
+  .ci-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff6}
+  .footnote{color:var(--muted);font-size:.78rem;line-height:1.7;margin-top:1em}
+  a{color:var(--accent2)}
+  code{background:#1c2129;padding:1px 5px;border-radius:4px;font-size:.88em}
+  .pval{font-family:ui-monospace,monospace;color:var(--warn)}
+  .caveat{border-left:3px solid var(--warn);padding:4px 0 4px 14px;margin:14px 0;color:#d9cf9a;font-size:.86rem;line-height:1.7}
+  .toggle-group{display:flex;gap:8px;margin-bottom:14px}
+  .toggle-btn{background:#1c2129;border:1px solid var(--line);color:var(--muted);font-size:.8rem;padding:6px 14px;border-radius:6px;cursor:pointer}
+  .toggle-btn.active{color:var(--accent);border-color:#1f4a3a;background:#132019}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin-top:6px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🧬 Polylaminin Acute SCI Pilot — Independent Reproducibility Dashboard</h1>
+  <p class="sub">Dr. Tatiana Coelho-Sampaio's team ran a first-in-human pilot of polylaminin — a lab-stabilized form of laminin — injected into the spinal cord shortly after complete traumatic injury. 6 of 8 enrolled patients (all 6 who survived to 12 months) regained voluntary motor function. This page digitizes the trial's own published per-patient data, sources independent natural-history comparator rates, and runs a transparent statistical comparison — all reproducible from the <a href="https://github.com/menonpg/polylaminin-reproducibility">public code</a>.</p>
+
+  <div class="badge-row">
+    <span class="badge hot">n = 8 enrolled, 6 evaluable at 12mo</span>
+    <span class="badge">Peer-reviewed: <i>Spinal Cord</i> (Nature), 2026</span>
+    <span class="badge">DOI: 10.1038/s41393-026-01238-6</span>
+    <span class="badge">Open-label, single-arm pilot</span>
+    <span class="badge hot">Formal controlled trial now approved in Brazil</span>
+  </div>
+
+  <div class="caveat">
+    <strong>Read this before the numbers below:</strong> this is a safety/feasibility pilot study with no control arm, no blinding, and no pre-registered efficacy hypothesis — the paper's own authors say so explicitly. This page does not claim polylaminin works. It exists to make the honest statistical question — "how surprising is this result against what we'd expect without treatment?" — precise, sourced, and reproducible, instead of leaving it as a viral one-line claim.
+  </div>
+
+  <div class="panel">
+    <h2>1. The trial's own data, digitized</h2>
+    <p style="color:#c3cad6;font-size:.88rem;line-height:1.7">Per-patient AIS (ASIA Impairment Scale) grade over time, transcribed directly from Table 3 of the published paper. Grade A = complete injury (no function below lesion). C/D = incomplete, with measurable voluntary motor recovery. Rows highlighted green converted from A to C/D.</p>
+    <div class="scrollx">
+    <table id="participant-table">
+      <thead><tr><th>#</th><th>Age/Sex</th><th>Cause</th><th>Level</th><th>Time to Tx</th><th>Baseline</th><th>~1-4 days</th><th>1 mo</th><th>3 mo</th><th>6 mo</th><th>12 mo</th><th>Outcome</th></tr></thead>
+      <tbody id="participant-tbody"></tbody>
+    </table>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:#e05a5a"></span>AIS A (complete)</span>
+      <span><span class="dot" style="background:#f0b429"></span>AIS B</span>
+      <span><span class="dot" style="background:#6fa8ff"></span>AIS C</span>
+      <span><span class="dot" style="background:#5ad1a8"></span>AIS D</span>
+      <span><span class="dot" style="background:#8a93a3"></span>Not determined / sedated / NT</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>2. Headline rate in context: conversion vs. published natural history</h2>
+    <p style="color:#c3cad6;font-size:.88rem;line-height:1.7">Spontaneous AIS A→C/D conversion is well-studied across large multinational registries. Here's the trial's observed rate plotted against three independent, peer-reviewed comparator cohorts (sources below).</p>
+    <div id="comparator-viz"></div>
+    <div class="footnote" id="comparator-sources"></div>
+  </div>
+
+  <div class="panel">
+    <h2>3. Transparent statistical comparison</h2>
+    <p style="color:#c3cad6;font-size:.88rem;line-height:1.7">Two complementary, fully reproducible methods (code: <code>scripts/bayesian_conversion_analysis.js</code>, zero dependencies, runs in plain Node.js):</p>
+    <ul style="color:#c3cad6;font-size:.88rem;line-height:1.8">
+      <li><strong>Beta-Binomial posterior:</strong> treats each comparator's published rate + sample size as an informative prior, updates it with the trial's observed outcomes, and reports the resulting posterior estimate + 95% credible interval.</li>
+      <li><strong>Exact one-sided binomial test:</strong> "if the true conversion rate equalled the comparator's rate, what's the probability of observing at least this many conversions by chance in a trial this size?" — no normal-approximation assumptions, appropriate for n=6-8.</li>
+    </ul>
+    <div class="toggle-group">
+      <button class="toggle-btn active" data-scn="itt">All enrolled (n=8)</button>
+      <button class="toggle-btn" data-scn="surv">12-month survivors (n=6)</button>
+    </div>
+    <div class="scrollx">
+    <table id="stats-table">
+      <thead><tr><th>Comparator baseline</th><th>Observed</th><th>Posterior estimate (95% CrI)</th><th>Exact binomial P(X≥k)</th></tr></thead>
+      <tbody id="stats-tbody"></tbody>
+    </table>
+    </div>
+    <div class="caveat">
+      A small p-value here does <strong>not</strong> mean "polylaminin works." With n=6-8 and no control arm, even a real, large effect and random noise can look similar in a p-value — and these comparator cohorts aren't matched to this trial's specific injury-level mix, era, or center selection. What it <em>does</em> mean: the result is unusual enough, against the best available independent baselines, that it clears the bar for "worth a real controlled trial" — which is exactly what Brazil's health regulator has now approved.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>4. What we're proposing to Dr. Coelho-Sampaio's team</h2>
+    <p style="color:#c3cad6;font-size:.88rem;line-height:1.7">This dashboard and its underlying code are public and free to use, fork, or correct. We've reached out to offer:</p>
+    <ul style="color:#c3cad6;font-size:.88rem;line-height:1.8">
+      <li>A standing, no-cost collaboration on biostatistics/bioinformatics support as the formal controlled trial (now regulator-approved) gets underway — power calculations, pre-registration statistical analysis plans, and independent reproducibility tooling like this.</li>
+      <li>Correction of any digitization error in the table above — we transcribed it by hand from the published PDF and would welcome a direct check against the source data.</li>
+      <li>A standing offer to build the same kind of transparent public dashboard for the new controlled trial's results, pre-registered before unblinding, so the eventual efficacy readout is exactly as auditable as this pilot's safety data already is.</li>
+    </ul>
+  </div>
+
+  <p style="margin-top:40px"><a href="https://github.com/menonpg/polylaminin-reproducibility">↳ Full source, data, and analysis code on GitHub</a></p>
+  <p class="footnote">This page is independent commentary and statistical analysis of a published, peer-reviewed study. It is not medical advice, not affiliated with the study authors, and not a claim of treatment efficacy. Always consult a qualified physician regarding spinal cord injury treatment options.</p>
+</div>
+
+<script>
+const participants = [
+{n:1,age:32,sex:'F',cause:'Fall',level:'C7',tx:'1 day',traj:['A','A','—','—','—','—'],outcome:'Died d5 (pneumonia)',converted:false,died:true},
+{n:2,age:23,sex:'M',cause:'MVA',level:'C7',tx:'1 day',traj:['A','A','B','D','D','D'],outcome:'Full overground walking, independent bowel/bladder',converted:true,died:false},
+{n:3,age:31,sex:'M',cause:'Gunshot',level:'C4',tx:'2 days',traj:['A','C','ND','—','—','—'],outcome:'Died d20 (cardiac tamponade, trauma-related)',converted:true,died:true},
+{n:4,age:57,sex:'F',cause:'Fall',level:'T2',tx:'3 days',traj:['A','ND','A','C','C','C'],outcome:'Converted by 3mo, standing achieved',converted:true,died:false},
+{n:5,age:30,sex:'M',cause:'Gunshot',level:'T10',tx:'1 day',traj:['A','A','A','A','C','C'],outcome:'Converted at 6mo, crawling achieved',converted:true,died:false},
+{n:6,age:30,sex:'M',cause:'MVA',level:'C5',tx:'4 days',traj:['A','ND','B','B','C','B/C'],outcome:'Level improved C5→C7, sits unassisted',converted:true,died:false},
+{n:7,age:41,sex:'F',cause:'Fall',level:'T10',tx:'6 days',traj:['A','A','A','C','C','C'],outcome:'Converted by 3mo, leg movement vs gravity',converted:true,died:false},
+{n:8,age:69,sex:'M',cause:'Fall/electric shock',level:'T4',tx:'<24h',traj:['A','A','A','C','—','—'],outcome:'Died ~2mo post-discharge (sepsis, pressure ulcer)',converted:true,died:true},
+];
+
+function aisClass(v){
+  if(v==='A') return 'ais-A';
+  if(v==='B') return 'ais-B';
+  if(v==='C') return 'ais-C';
+  if(v==='D') return 'ais-D';
+  return 'ais-nd';
+}
+
+const tbody = document.getElementById('participant-tbody');
+participants.forEach(p=>{
+  const tr = document.createElement('tr');
+  if(p.converted) tr.className='converted';
+  if(p.died) tr.className += ' died';
+  tr.innerHTML = `<td>${p.n}</td><td>${p.age}${p.sex}</td><td>${p.cause}</td><td>${p.level}</td><td>${p.tx}</td>` +
+    p.traj.map(v=>`<td class="${aisClass(v)}">${v}</td>`).join('') +
+    `<td style="font-size:.78rem;color:#c3cad6">${p.outcome}</td>`;
+  tbody.appendChild(tr);
+});
+
+// Comparator viz
+const comparators = [
+  {name:'NACTN+EMSCI+SCIMS pooled (thoracic AIS A, n=170)', rate:21.1, source:'Jug et al., Spinal Cord 2019 (PMC6760562) — weighted avg 16.7-23.4% across 3 registries'},
+  {name:'van Middendorp pooled meta-analysis (n=1162, all levels)', rate:30.0, source:'van Middendorp et al., J Neurosurg Spine 2018 — approx. 30% AIS A conversion in pooled/meta-analytic modern data'},
+  {name:'Cervical AIS A registry, 1-year follow-up', rate:14.5, source:'Characterizing Natural Recovery after Traumatic SCI (PMC8080912) — 7.3% to AIS B + 7.1% to AIS C/D/E'},
+  {name:'Polylaminin pilot — all enrolled (n=8)', rate:75.0, trial:true, source:'This trial, intention-to-treat'},
+  {name:'Polylaminin pilot — 12-month survivors (n=6)', rate:100.0, trial:true, source:'This trial, survivors only'},
+];
+const vizEl = document.getElementById('comparator-viz');
+const maxRate = 100;
+comparators.forEach(c=>{
+  const row = document.createElement('div');
+  row.className = 'barviz';
+  row.innerHTML = `<div class="lbl">${c.name}</div><div class="track"><div class="fill${c.trial?' trial':''}" style="width:${c.rate}%"></div></div><div class="pct">${c.rate.toFixed(1)}%</div>`;
+  vizEl.appendChild(row);
+});
+document.getElementById('comparator-sources').innerHTML = 'Sources: ' + comparators.filter(c=>!c.trial).map(c=>c.source).join(' · ');
+
+// Stats table (uses pre-computed results from bayesian_results.json structure, inlined here for a static page)
+const statsData = {
+  itt: [
+    {name:'NACTN+EMSCI+SCIMS (21.1%)', observed:'6/8 = 75.0%', post:'23.5% (17.6–30.0%)', p:'1.66e-3'},
+    {name:'van Middendorp (30.0%)', observed:'6/8 = 75.0%', post:'30.3% (27.7–33.0%)', p:'1.13e-2'},
+    {name:'Cervical registry (14.5%)', observed:'6/8 = 75.0%', post:'17.6% (12.1–23.8%)', p:'2.00e-4'},
+  ],
+  surv: [
+    {name:'NACTN+EMSCI+SCIMS (21.1%)', observed:'6/6 = 100.0%', post:'23.8% (17.8–30.3%)', p:'8.83e-5'},
+    {name:'van Middendorp (30.0%)', observed:'6/6 = 100.0%', post:'30.4% (27.8–33.0%)', p:'7.29e-4'},
+    {name:'Cervical registry (14.5%)', observed:'6/6 = 100.0%', post:'17.8% (12.2–24.1%)', p:'9.29e-6'},
+  ]
+};
+function renderStats(scn){
+  const tb = document.getElementById('stats-tbody');
+  tb.innerHTML = '';
+  statsData[scn].forEach(r=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${r.name}</td><td>${r.observed}</td><td>${r.post}</td><td class="pval">${r.p}</td>`;
+    tb.appendChild(tr);
+  });
+}
+renderStats('itt');
+document.querySelectorAll('.toggle-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.toggle-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderStats(btn.dataset.scn);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+participant,age,sex,cause,injury_level,region,date_of_injury,time_to_treatment_days,mass_injected_ug,ais_baseline,ais_24h_to_96h,ais_1mo,ais_3mo,ais_6mo,ais_12mo,final_ais,converted_from_A,survived_to_12mo,notes
+1,32,F,Fall,C7,cervical,2016-12,1,70,A,A,,,,,A,FALSE,FALSE,"Died 5 days post-treatment (pneumonia); not evaluable past 24h"
+2,23,M,Motor vehicle accident,C7,cervical,2018-04,1,80,A,A,B,D,D,D,D,TRUE,TRUE,"Clearest responder: full overground walking, independent bowel/bladder by 12mo"
+3,31,M,Transfixing gunshot,C4,cervical,2018-09,2,80,A,C,ND,,,,C,TRUE,FALSE,"36h reassessment showed C; died day 20 (cardiac tamponade, unrelated per ethics board)"
+4,57,F,Fall,T2,thoracic,2018-09,3,70,A,ND,A,C,C,C,C,TRUE,TRUE,"72h reassessment still A; converted by 3mo"
+5,30,M,Transfixing gunshot,T10,thoracic,2018-10,1,70,A,A,A,A,C,C,C,TRUE,TRUE,"Converted late (6mo), stable at 12mo"
+6,30,M,Motor vehicle accident,C5,cervical,2019-10,4,80,A,ND,B,B,C,B,C,TRUE,TRUE,"Non-monotonic AIS trajectory (B-B-C-B-C); neurological level improved C5->C7"
+7,41,F,Fall,T10,thoracic,2020-09,6,55,A,A,A,C,C,C,C,TRUE,TRUE,"Converted by 3mo, stable through 12mo"
+8,69,M,Fall after electrical shock,T4,thoracic,2021-05,1,80,A,A,A,C,,,C,TRUE,FALSE,"Died ~2 months post-discharge (sepsis from pressure ulcer); last assessment 1mo=C"

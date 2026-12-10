@@ -1,0 +1,92 @@
+[
+  {
+    "comparator": "NACTN+EMSCI+SCIMS pooled (thoracic T2-T12, AIS A only)",
+    "comparator_rate": 0.211,
+    "comparator_effective_n": 170,
+    "scenario": "All enrolled (intention-to-treat), n=8",
+    "observed_k": 6,
+    "observed_n": 8,
+    "observed_rate": 0.75,
+    "posterior_mean": 0.235,
+    "posterior_ci95": [
+      0.176,
+      0.3
+    ],
+    "exact_binomial_p_one_sided": 0.00166
+  },
+  {
+    "comparator": "NACTN+EMSCI+SCIMS pooled (thoracic T2-T12, AIS A only)",
+    "comparator_rate": 0.211,
+    "comparator_effective_n": 170,
+    "scenario": "12-month survivors only, n=6",
+    "observed_k": 6,
+    "observed_n": 6,
+    "observed_rate": 1,
+    "posterior_mean": 0.238,
+    "posterior_ci95": [
+      0.178,
+      0.303
+    ],
+    "exact_binomial_p_one_sided": 0.00008825
+  },
+  {
+    "comparator": "van Middendorp pooled analysis (1162 patients, all levels)",
+    "comparator_rate": 0.3,
+    "comparator_effective_n": 1162,
+    "scenario": "All enrolled (intention-to-treat), n=8",
+    "observed_k": 6,
+    "observed_n": 8,
+    "observed_rate": 0.75,
+    "posterior_mean": 0.303,
+    "posterior_ci95": [
+      0.277,
+      0.33
+    ],
+    "exact_binomial_p_one_sided": 0.01129
+  },
+  {
+    "comparator": "van Middendorp pooled analysis (1162 patients, all levels)",
+    "comparator_rate": 0.3,
+    "comparator_effective_n": 1162,
+    "scenario": "12-month survivors only, n=6",
+    "observed_k": 6,
+    "observed_n": 6,
+    "observed_rate": 1,
+    "posterior_mean": 0.304,
+    "posterior_ci95": [
+      0.278,
+      0.33
+    ],
+    "exact_binomial_p_one_sided": 0.000729
+  },
+  {
+    "comparator": "Cervical AIS A tetraplegia registry (1-year)",
+    "comparator_rate": 0.145,
+    "comparator_effective_n": 150,
+    "scenario": "All enrolled (intention-to-treat), n=8",
+    "observed_k": 6,
+    "observed_n": 8,
+    "observed_rate": 0.75,
+    "posterior_mean": 0.176,
+    "posterior_ci95": [
+      0.121,
+      0.238
+    ],
+    "exact_binomial_p_one_sided": 0.0001997
+  },
+  {
+    "comparator": "Cervical AIS A tetraplegia registry (1-year)",
+    "comparator_rate": 0.145,
+    "comparator_effective_n": 150,
+    "scenario": "12-month survivors only, n=6",
+    "observed_k": 6,
+    "observed_n": 6,
+    "observed_rate": 1,
+    "posterior_mean": 0.178,
+    "posterior_ci95": [
+      0.122,
+      0.241
+    ],
+    "exact_binomial_p_one_sided": 0.000009294
+  }
+]
