@@ -56,7 +56,7 @@
 <body>
 <div class="wrap">
   <h1>🧬 Polylaminin Acute SCI Pilot — Independent Reproducibility Dashboard</h1>
-  <p class="sub">Dr. Tatiana Coelho-Sampaio's team ran a first-in-human pilot of polylaminin — a lab-stabilized form of laminin — injected into the spinal cord shortly after complete traumatic injury. 6 of 8 enrolled patients (all 6 who survived to 12 months) regained voluntary motor function. This page digitizes the trial's own published per-patient data, sources independent natural-history comparator rates, and runs a transparent statistical comparison — all reproducible from the <a href="https://github.com/menonpg/polylaminin-reproducibility">public code</a>.</p>
+  <p class="sub">Dr. Tatiana Coelho-Sampaio's team ran a first-in-human pilot of polylaminin — a lab-stabilized form of laminin — injected into the spinal cord shortly after complete traumatic injury. 6 of 8 enrolled patients (all 6 who survived to 12 months) regained voluntary motor function. This page digitizes the trial's own published per-patient data, sources independent natural-history comparator rates, and runs a transparent statistical comparison — all reproducible from the <a href="https://github.com/menonpg/polylaminin-reproducibility">public code</a>. Source paper: <a href="https://www.nature.com/articles/s41393-026-01238-6">Menezes et al., Spinal Cord (2026)</a>, DOI <a href="https://doi.org/10.1038/s41393-026-01238-6">10.1038/s41393-026-01238-6</a>. Earlier preprint: <a href="https://www.medrxiv.org/content/10.1101/2024.02.19.24301010v1">medRxiv 2024.02.19.24301010</a>.</p>
 
   <div class="badge-row">
     <span class="badge hot">n = 8 enrolled, 6 evaluable at 12mo</span>
@@ -118,12 +118,25 @@
   </div>
 
   <div class="panel">
-    <h2>4. What we're proposing to Dr. Coelho-Sampaio's team</h2>
-    <p style="color:#c3cad6;font-size:.88rem;line-height:1.7">This dashboard and its underlying code are public and free to use, fork, or correct. We've reached out to offer:</p>
+    <h2>4. Is there a plausible biological mechanism, or just a lucky number?</h2>
+    <p style="color:#c3cad6;font-size:.88rem;line-height:1.7">Polylaminin has its own ~20-year independent publication trail, separate from the human pilot trial:</p>
     <ul style="color:#c3cad6;font-size:.88rem;line-height:1.8">
-      <li>A standing, no-cost collaboration on biostatistics/bioinformatics support as the formal controlled trial (now regulator-approved) gets underway — power calculations, pre-registration statistical analysis plans, and independent reproducibility tooling like this.</li>
-      <li>Correction of any digitization error in the table above — we transcribed it by hand from the published PDF and would welcome a direct check against the source data.</li>
-      <li>A standing offer to build the same kind of transparent public dashboard for the new controlled trial's results, pre-registered before unblinding, so the eventual efficacy readout is exactly as auditable as this pilot's safety data already is.</li>
+      <li>Laminin is a natural scaffolding protein nerve fibers already use to find their way as they grow. In 2000, Coelho-Sampaio's team found that acidifying laminin makes it self-assemble into a more structured, polymerized form ("polylaminin").</li>
+      <li>A <a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0109388">2014 PLOS ONE structural study</a> used electron and atomic-force microscopy to confirm this polymerized form has a measurably different, flat, repeating structure versus ordinary laminin.</li>
+      <li>In lab dishes, neurons grown on polylaminin extend roughly 2x the neurite length compared to ordinary laminin — a plausible physical reason the scaffold helps growth.</li>
+      <li>Nerve cells sense laminin via surface integrin receptors (commonly α6β1, α7β1) that trigger internal growth signals — independently established cell biology, not unique to this material.</li>
+      <li>A <a href="https://faseb.onlinelibrary.wiley.com/doi/abs/10.1096/fj.10-157628">2010 rat spinal cord injury study</a> (FASEB Journal) showed polylaminin promoted measurable axon regrowth and reduced inflammation after a complete transection, years before any human trial.</li>
+    </ul>
+    <p style="color:#c3cad6;font-size:.88rem;line-height:1.7">This doesn't prove the human result is real — a plausible mechanism never replaces a controlled trial — but it means this result has an independently documented, structurally-grounded backstory, not just a surprising number with no story behind it.</p>
+  </div>
+
+  <div class="panel">
+    <h2>5. What this project is — and isn't</h2>
+    <p style="color:#c3cad6;font-size:.88rem;line-height:1.7">This dashboard and its underlying code are independent, unaffiliated commentary and statistical analysis of a published, peer-reviewed study. We have no contact or collaboration with the study authors. The goal is simply to make the headline number auditable:</p>
+    <ul style="color:#c3cad6;font-size:.88rem;line-height:1.8">
+      <li>Every number above traces to a cited, public, peer-reviewed source — the trial's own paper, or an independent natural-history registry.</li>
+      <li>Every statistical method (Beta-Binomial posterior, exact binomial test) is implemented in a small, dependency-free script anyone can read line-by-line and re-run themselves.</li>
+      <li>Every caveat that limits how far this result can be pushed — n=8, no control arm, no blinding — is stated plainly, not buried in a footnote.</li>
     </ul>
   </div>
 

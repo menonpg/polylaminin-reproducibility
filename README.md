@@ -20,7 +20,8 @@ We are **not** claiming polylaminin works, and we are **not** trying to do wet-l
 2. **Source and tabulate the best available natural-history comparator rates** from independent, peer-reviewed registries (NACTN/EMSCI/SCIMS pooled analysis, van Middendorp et al. pooled meta-analysis, cervical-specific registry data) so the "75%" headline has something real to be compared against.
 3. **Run a transparent, reproducible statistical comparison** (Bayesian Beta-Binomial posterior + exact one-sided binomial test) quantifying exactly how surprising the observed conversion rate is under each natural-history baseline — with every assumption, prior, and caveat stated in the code, not hidden in a sentence of prose.
 4. **Publish all of this as a public, interactive dashboard** so anyone — patients, clinicians, other researchers, journalists — can see the actual per-patient data and the actual statistical reasoning, not just a quote-tweet summary.
-5. **Reach out to Dr. Coelho-Sampaio's team** to share this analysis, invite correction of any digitization errors, and offer this as free, no-strings bioinformatics/biostatistics support as her group moves into the formal Brazilian-regulator-approved clinical trial (the actual powered study that can answer the efficacy question this pilot cannot).
+
+This is independent, unaffiliated commentary on a published, peer-reviewed study. It is not a claim of contact or collaboration with the study authors.
 
 ## Repository structure
 
